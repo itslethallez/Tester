@@ -14,7 +14,9 @@ export default defineConfig({
     host: true,
     port: 5173,
     proxy: {
-      '/api': {
+      // Match only real API routes (/api/...), not client modules such as
+      // /api.ts that Vite serves from the client root.
+      '^/api/': {
         target: `http://localhost:${SERVER_PORT}`,
         changeOrigin: true,
       },
